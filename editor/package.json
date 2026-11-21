@@ -1,0 +1,57 @@
+{
+  "name": "blyx-quail",
+  "displayName": "Blyx Quail",
+  "description": "Simulate a short real-amplitude single-qubit circuit and compare shot counts.",
+  "version": "0.1.0",
+  "publisher": "RahulChaube",
+  "license": "(MIT OR Apache-2.0)",
+  "icon": "logo.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "blyx",
+    "quail",
+    "framework"
+  ],
+  "homepage": "https://www.blyx-lang.space/packages/quail",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-quail.git",
+    "directory": "editor"
+  },
+  "bugs": {
+    "url": "https://github.com/Rahulchaube1/blyx-quail/issues"
+  },
+  "extensionDependencies": [
+    "RahulChaube.blyx-language"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets/framework.json"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "quail.start",
+        "title": "Get started with Quail",
+        "description": "Simulate a short real-amplitude single-qubit circuit and compare shot counts.",
+        "steps": [
+          {
+            "id": "run",
+            "title": "Run the Quail example",
+            "description": "Create an empty .blyx file, insert blyx-quail-demo and choose **Blyx: Run File**.\n[Open the documentation](https://www.blyx-lang.space/packages/quail)",
+            "media": {
+              "markdown": "walkthrough.md"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
