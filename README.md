@@ -6,6 +6,9 @@ Simulate a short real-amplitude single-qubit circuit and compare shot counts. Th
 
 Shot frequencies can differ from circuit predictions. Keep amplitudes through the gate sequence and compare probabilities only at readout. [IBM Quantum, single-system quantum information](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-quail](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-quail.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-quail)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-quail** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-quail-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/quail#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-quail-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-quail-starter-0.1.0.zip)
