@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = quail_verify_install();
+    if failed != 0 {
+        stderr_line("quail: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(quail_check_name(failed));
+        process_exit(1);
+    }
+    println!("quail: installation checks passed");
+}
