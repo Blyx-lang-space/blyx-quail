@@ -1,0 +1,47 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use quail;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn quail_batch_header() -> str { "state\tgates\tzero\tone" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn quail_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 4 { return [-1]; }
+    let raw_state = text_trim(args_at(fields, 0));
+    let state = batch_numbers(raw_state);
+    if len(state) == 0 && raw_state != "[]" { return [1]; }
+    let raw_gates = text_trim(args_at(fields, 1));
+    let gates = batch_numbers(raw_gates);
+    if len(gates) == 0 && raw_gates != "[]" { return [2]; }
+    let raw_zero = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_zero) { return [3]; }
+    let zero = text_number(raw_zero);
+    let raw_one = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_one) { return [4]; }
+    let one = text_number(raw_one);
+    let result = quail_experiment(state, gates, zero, one);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}
