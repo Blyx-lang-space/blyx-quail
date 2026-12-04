@@ -1,0 +1,3 @@
+trace_id	one	zero	gates	state
+request-42	6.0	2.0	1,2	1,0
+request-42	0.0	4.0	[]	1,0
